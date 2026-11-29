@@ -26,6 +26,7 @@ from agents import InvestmentTeam, TeamReport
 from data_collector import collect_all_market_data
 from flex_builder import DEFAULT_REPORT_URL, build_investment_flex_message
 from notifier import send_line_flex_push
+from web_report import generate_web_report
 
 logging.basicConfig(
     level=logging.INFO,
@@ -174,8 +175,9 @@ def main() -> int:
         date_str=date_str,
     )
 
-    # Step 3: 儲存完整 Markdown 報告
+    # Step 3: 儲存完整 Markdown 報告與手機版 GitHub Pages HTML 報告
     save_markdown_report(now_tw, session_key, session_label, market_data, report)
+    generate_web_report(now_tw, session_key, session_short, session_label, market_data, report)
 
     # Step 4: 組裝 4 頁 LINE Flex Message 金融卡片（即時報價直接由 metrics_map 校準）
     report_url = os.getenv("GITHUB_REPORT_URL", DEFAULT_REPORT_URL).strip() or DEFAULT_REPORT_URL

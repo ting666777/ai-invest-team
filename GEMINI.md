@@ -15,9 +15,9 @@
   - LINE 推播統一採用 **4 頁滑動式 Flex Message 金融資訊卡片**（市場總覽／台美股觀察／債券配置／風控紅線與完整報告按鈕），報價數據須由即時行情回填校準，並節省 LINE 免費推播額度（單次執行僅發 1 則）。
 
 ## 3. 修改後自動同步更新至各平台
-- 往後只要修改本專案的程式碼、觀察名單（`config.py`）、分析規則（`agents.py`）、排程設定（`.github/workflows/invest_team.yml`）或本規則檔：
+- 往後只要修改本專案的程式碼、觀察名單（`config.py`）、分析規則（`agents.py`）、網頁報告（`web_report.py`）、排程設定（`.github/workflows/invest_team.yml`）或本規則檔：
   1. 必須先在本機完成語法與功能驗證（至少執行 `py_compile` 或相關測試）。
-  2. 驗證通過後，**自動執行 `git add`、`git commit` 並 `git push` 推送至遠端 GitHub 倉庫**，確保雲端 GitHub Actions 排程與報告同步為最新版。
+  2. 驗證通過後，**自動執行 `git add`、`git commit` 並 `git push` 推送至遠端 GitHub 倉庫**，確保雲端 GitHub Actions 排程與 GitHub Pages 手機版報告網頁（`https://ting666777.github.io/ai-invest-team/`）同步為最新版。
   3. 若未來有新增其他部署或同步平台（例如雲端主機、其他通知管道或自動化服務），亦須一併同步更新並驗證狀態。
 
 ## 4. 資安與金鑰保護

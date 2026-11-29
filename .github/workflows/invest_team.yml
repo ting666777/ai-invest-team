@@ -59,12 +59,12 @@ jobs:
           path: reports/
           retention-days: 30
 
-      - name: Commit latest report to repository
+      - name: Commit latest report and web page to repository
         run: |
-          if [ -d "reports" ] && [ -n "$(git status --porcelain reports/)" ]; then
+          if [ -n "$(git status --porcelain reports/ docs/)" ]; then
             git config user.name "AI投資團隊 Bot"
             git config user.email "actions@github.com"
-            git add reports/
-            git commit -m "chore: update AI投資團隊 report"
+            git add reports/ docs/
+            git commit -m "chore: update AI投資團隊 report and mobile web page"
             git push
           fi

@@ -29,7 +29,7 @@ COLOR_UP = "#DC2626"
 COLOR_DOWN = "#15803D"
 COLOR_FLAT = "#475569"
 
-DEFAULT_REPORT_URL = "https://github.com/ting666777/ai-invest-team/blob/main/reports/latest.md"
+DEFAULT_REPORT_URL = "https://ting666777.github.io/ai-invest-team/"
 
 
 def _safe_text(val: Any, fallback: str = "-") -> str:
@@ -127,8 +127,8 @@ def _build_overview_bubble(
         "spacing": "sm",
         "contents": [
             _kpi_tile("台灣加權", metrics_map.get("^TWII")),
+            _kpi_tile("0050 台灣50", metrics_map.get("0050.TW")),
             _kpi_tile("S&P 500", metrics_map.get("^GSPC")),
-            _kpi_tile("費城半導體", metrics_map.get("^SOX")),
         ],
     }
     row2 = {
@@ -418,7 +418,7 @@ def _build_equities_bubble(
     body_contents: List[Dict[str, Any]] = [
         {
             "type": "text",
-            "text": "台股相對樂觀標的",
+            "text": "台股與台灣 ETF 相對樂觀標的",
             "size": "xs",
             "weight": "bold",
             "color": COLOR_TEXT_MUTED,
@@ -728,7 +728,7 @@ def _build_risk_bubble(
                     "height": "sm",
                     "action": {
                         "type": "uri",
-                        "label": "檢視 GitHub 完整會議紀錄",
+                        "label": "開啟手機版完整報告（免登入）",
                         "uri": report_url,
                     },
                 },
