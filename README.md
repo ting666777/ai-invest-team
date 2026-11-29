@@ -17,8 +17,9 @@
 - `GEMINI.md`：專案規則（純淨精簡排版、無過多表情符號、修正後自動同步更新平台）。
 - `config.py`：台股、美股、債券觀察名單與新聞 RSS 設定。
 - `data_collector.py`：Yahoo Finance 即時行情、技術指標與新聞抓取。
-- `agents.py`：5 人 AI 研究團隊協作邏輯（預設使用 `gemini-4-hydrogen`，內建多模型容錯備援）。
-- `notifier.py`：LINE Messaging API 推播模組（單次執行僅發 1 則，月用量約 44 則／免費額度 200 則）。
+- `agents.py`：5 人 AI 研究團隊協作邏輯（預設使用 `gemini-4-hydrogen`，內建多模型容錯備援，輸出完整報告與 Flex 結構化資料）。
+- `flex_builder.py`：LINE Flex Message 4 頁金融卡片建構器（市場總覽、台美股觀察、債券配置、風控紅線與完整報告按鈕，即時報價由 `metrics_map` 強制校準）。
+- `notifier.py`：LINE Messaging API 推播模組（支援 Flex Message 與純文字備援；單次執行僅發 1 則，月用量約 44 則／免費額度 200 則）。
 - `main.py`：主程式入口與 Markdown 報告存檔。
 - `.github/workflows/invest_team.yml`：GitHub Actions 雲端定時排程與手動觸發工作流。
 

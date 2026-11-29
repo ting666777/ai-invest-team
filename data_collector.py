@@ -11,7 +11,7 @@ import logging
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from typing import Dict, List, Tuple
+from typing import Any, Dict, List, Tuple
 
 import requests
 import yfinance as yf
@@ -190,8 +190,8 @@ def _format_metrics_table(metrics: List[AssetMetrics]) -> str:
     return "\n".join(lines)
 
 
-def collect_all_market_data() -> Dict[str, str]:
-    """平行抓取台股、美股、債券與新聞，回傳給各研究員的結構化文字資料包。"""
+def collect_all_market_data() -> Dict[str, Any]:
+    """平行抓取台股、美股、債券與新聞，回傳給各研究員的結構化文字資料包與原始指標對照表。"""
     logger.info("開始蒐集台股、美股、債券即時行情與財經新聞...")
 
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -245,9 +245,14 @@ def collect_all_market_data() -> Dict[str, str]:
         len(mb_metrics),
     )
 
+    metrics_map: Dict[str, AssetMetrics] = {
+        m.symbol.upper(): m for m in (tw_metrics + us_metrics + mb_metrics)
+    }
+
     return {
         "tw_packet": tw_packet,
         "us_packet": us_packet,
         "macro_bond_packet": macro_bond_packet,
+        "metrics_map": metrics_map,
         "stats": f"台股 {len(tw_metrics)} 檔 / 美股 {len(us_metrics)} 檔 / 總經債券 {len(mb_metrics)} 檔",
     }
