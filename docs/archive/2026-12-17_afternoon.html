@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI投資團隊｜2026-12-17 午報</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --sub: #475569;
+      --muted: #64748b;
+      --up: #dc2626;
+      --down: #15803d;
+      --flat: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 16px 16px;
+    }
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .risk-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .risk-low { background: #15803d; }
+    .risk-med { background: #d97706; }
+    .risk-med-high { background: #ea580c; }
+    .risk-high { background: #dc2626; }
+    .meta {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+    .headline {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255,255,255,0.08);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid #38bdf8;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 12px 40px;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-tile {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi-price { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .kpi-chg { font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .flat { color: var(--flat); }
+    .brief-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .brief-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 13px;
+    }
+    .brief-tag {
+      flex: 0 0 46px;
+      text-align: center;
+      background: #e2e8f0;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 4px;
+      margin-top: 2px;
+    }
+    .group-block { margin-bottom: 14px; }
+    .group-block:last-child { margin-bottom: 0; }
+    .group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .pick-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .pick-card:last-child { margin-bottom: 0; }
+    .pick-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pick-title { font-size: 14px; font-weight: 700; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--sub);
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .pick-nums { margin-top: 4px; display: flex; align-items: baseline; gap: 8px; }
+    .pick-price { font-size: 17px; font-weight: 700; }
+    .pick-chg { font-size: 13px; font-weight: 700; }
+    .pick-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pick-reason { font-size: 13px; margin-top: 8px; color: var(--text); }
+    .pick-alert {
+      font-size: 12px;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-top: 8px;
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 480px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 700; background: #f8fafc; font-size: 11px; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .td-sub { font-size: 11px; color: var(--muted); }
+    .type-tag {
+      display: inline-block;
+      font-size: 10px;
+      background: #e2e8f0;
+      color: var(--sub);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .md-body h3 { font-size: 15px; margin: 16px 0 8px; color: var(--navy); }
+    .md-body h4 { font-size: 14px; margin: 14px 0 6px; color: var(--slate); }
+    .md-body h5 { font-size: 13px; margin: 10px 0 4px; color: var(--sub); }
+    .md-body p { font-size: 13px; margin: 6px 0; }
+    .md-body ul, .md-body ol { padding-left: 18px; margin: 6px 0; font-size: 13px; }
+    .md-body li { margin-bottom: 5px; }
+    .md-body code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .md-body blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-left: 3px solid #94a3b8;
+      background: #f8fafc;
+      color: var(--sub);
+      font-size: 12px;
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+    }
+    details:last-child { margin-bottom: 0; }
+    summary {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    details[open] summary { margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .guide-grid { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .guide-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .guide-card strong { color: var(--navy); }
+    .archive-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .archive-links a {
+      font-size: 12px;
+      color: var(--slate);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .archive-links a.active-link {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .back-top {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 18px;
+      padding: 0 8px;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-top" href="../index.html">返回最新一期報告</a>
+      <div class="brand-row">
+        <div class="brand">AI投資團隊</div>
+        <div class="risk-badge risk-high">風險等級：高</div>
+      </div>
+      <div class="meta">2026-12-17｜午報（台股盤後總結＋美股債券關注）｜更新時間：2026-12-17 21:39（台灣時間）</div>
+      <div class="headline">市場處於超跌技術性反彈，股債配置建議採取防禦性策略，嚴禁追高。</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2 class="section-title">市場即時儀表板（紅漲綠跌）</h2>
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+              <div class="kpi-label">台灣加權</div>
+              <div class="kpi-price">38,267.23</div>
+              <div class="kpi-chg up">+3.80%</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">0050 元大台灣50</div>
+              <div class="kpi-price">89.95</div>
+              <div class="kpi-chg up">+3.99%</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">S&amp;P 500</div>
+              <div class="kpi-price">6,974.08</div>
+              <div class="kpi-chg up">+1.17%</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">費城半導體</div>
+              <div class="kpi-price">9,369.93</div>
+              <div class="kpi-chg up">+5.99%</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">10年期美債</div>
+              <div class="kpi-price">4.95%</div>
+              <div class="kpi-chg up">+1.06%</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">VIX 恐慌指數</div>
+              <div class="kpi-price">22.05</div>
+              <div class="kpi-chg down">-7.24%</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">美元 / 台幣</div>
+              <div class="kpi-price">33.10</div>
+              <div class="kpi-chg down">-0.02%</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">00679B 美債20年</div>
+              <div class="kpi-price">26.56</div>
+              <div class="kpi-chg down">-1.37%</div>
+            </div>
+      </div>
+      <div class="brief-list">
+        <div class="brief-item"><span class="brief-tag">台股</span><div>加權指數季線乖離達-11.88%，顯示市場極度弱勢，單日強彈易受上方套牢賣壓壓制，非趨勢反轉。</div></div>
+        <div class="brief-item"><span class="brief-tag">美股</span><div>科技股技術性修正，NVDA季線乖離-33.86%，美股反彈受制於高殖利率環境，市場結構仍偏向脆弱。</div></div>
+        <div class="brief-item"><span class="brief-tag">總經</span><div>美10年期公債殖利率維持4.95%高檔，美元指數RSI達72.3，資金避險需求強烈，總經環境逆風。</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">相對樂觀觀察名單（即時報價校準）</h2>
+      <div class="group-block"><div class="group-title">台股與台灣 ETF</div><div class="pick-card">
+              <div class="pick-top">
+                <div class="pick-title">006208.TW 富邦台50</div>
+                <span class="pill">市值權值</span>
+              </div>
+              <div class="pick-nums"><span class="pick-price">202.15</span><span class="pick-chg up">+4.07%</span></div>
+              <div class="pick-sub">5日 -1.70% / 20日 -0.25% / 月線 -1.78% / RSI 45.8</div>
+              <div class="pick-reason">量比1.02x顯示資金回流，具備跟隨權值股反彈流動性，適合參與大盤技術性修正後的反彈行情。</div>
+              <div class="pick-alert">警戒條件：若大盤無法收復季線，需提防二次探底風險。</div>
+            </div>
+<div class="pick-card">
+              <div class="pick-top">
+                <div class="pick-title">2881.TW 富邦金</div>
+                <span class="pill">金融動能</span>
+              </div>
+              <div class="pick-nums"><span class="pick-price">130.50</span><span class="pick-chg up">+6.53%</span></div>
+              <div class="pick-sub">5日 +6.10% / 20日 -11.82% / 月線 -0.15% / RSI 38.6</div>
+              <div class="pick-reason">量比1.13x顯示低檔承接買盤強勁，動能優於大盤，RSI14處於38.6反彈初期階段。</div>
+              <div class="pick-alert">警戒條件：若大盤轉弱，金融股獲利了結賣壓將加劇。</div>
+            </div></div>
+      <div class="group-block"><div class="group-title">美股龍頭與 ETF</div><div class="pick-card">
+              <div class="pick-top">
+                <div class="pick-title">SMH 半導體ETF</div>
+                <span class="pill">科技動能</span>
+              </div>
+              <div class="pick-nums"><span class="pick-price">432.29</span><span class="pick-chg up">+5.54%</span></div>
+              <div class="pick-sub">5日 -0.80% / 20日 -6.04% / 月線 -0.82% / RSI 52.4</div>
+              <div class="pick-reason">月線乖離收斂至-0.82%，RSI14回升至52.4，展現強勁短線動能，技術面具備反彈空間。</div>
+              <div class="pick-alert">警戒條件：若費半無法守住9000點，修正壓力將重啟。</div>
+            </div>
+<div class="pick-card">
+              <div class="pick-top">
+                <div class="pick-title">META Meta Platforms</div>
+                <span class="pill">科技龍頭</span>
+              </div>
+              <div class="pick-nums"><span class="pick-price">677.91</span><span class="pick-chg up">+3.07%</span></div>
+              <div class="pick-sub">5日 +4.19% / 20日 +9.62% / 月線 +7.04% / RSI 67.7</div>
+              <div class="pick-reason">月線乖離+7.04%，RSI14達67.7，為少數技術面維持多頭排列之科技龍頭，具備相對抗跌性。</div>
+              <div class="pick-alert">警戒條件：若大盤轉弱，強勢股亦難獨善其身，需設停損。</div>
+            </div></div>
+      <div class="group-block"><div class="group-title">債券防禦配置</div><div class="pick-card">
+              <div class="pick-top">
+                <div class="pick-title">SHY iShares短債ETF</div>
+                <span class="pill">短債防禦</span>
+              </div>
+              <div class="pick-nums"><span class="pick-price">81.50</span><span class="pick-chg flat">0.00%</span></div>
+              <div class="pick-sub">5日 +0.27% / 20日 +0.53% / 月線 +0.26% / RSI 57.9</div>
+              <div class="pick-reason">月線與季線乖離皆為正值，提供穩健收益防禦，RSI14為57.9處於健康區間，適合避險。</div>
+              <div class="pick-alert">警戒條件：聯準會若意外鷹派升息，短債價格將受壓。</div>
+            </div>
+<div class="pick-card">
+              <div class="pick-top">
+                <div class="pick-title">00937B.TWO 群益ESG投等債</div>
+                <span class="pill">投等債息</span>
+              </div>
+              <div class="pick-nums"><span class="pick-price">14.22</span><span class="pick-chg down">-0.91%</span></div>
+              <div class="pick-sub">5日 -0.55% / 20日 +0.64% / 月線 +0.03% / RSI 52.5</div>
+              <div class="pick-reason">投資等級債風險報酬比優於長天期公債，適合作為防禦性配置，提供現金流保護。</div>
+              <div class="pick-alert">警戒條件：需觀察信用利差是否擴大及殖利率壓力。</div>
+            </div></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">台灣熱門 ETF 即時總覽（含 0050 / 高息 / 美債）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>代號 / 名稱</th>
+              <th>類型</th>
+              <th class="num">最新價</th>
+              <th class="num">日漲跌</th>
+              <th class="num">20日</th>
+              <th class="num">月線乖離</th>
+              <th class="num">RSI14</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0050</strong><div class="td-sub">元大台灣50</div></td>
+              <td><span class="type-tag">市值型</span></td>
+              <td class="num">89.95</td>
+              <td class="num up">+3.99%</td>
+              <td class="num down">-0.28%</td>
+              <td class="num down">-1.67%</td>
+              <td class="num">46.0</td>
+            </tr>
+<tr>
+              <td><strong>006208</strong><div class="td-sub">富邦台50</div></td>
+              <td><span class="type-tag">市值型</span></td>
+              <td class="num">202.15</td>
+              <td class="num up">+4.07%</td>
+              <td class="num down">-0.25%</td>
+              <td class="num down">-1.78%</td>
+              <td class="num">45.8</td>
+            </tr>
+<tr>
+              <td><strong>0056</strong><div class="td-sub">元大高股息</div></td>
+              <td><span class="type-tag">高股息</span></td>
+              <td class="num">45.31</td>
+              <td class="num up">+2.58%</td>
+              <td class="num down">-4.43%</td>
+              <td class="num down">-2.62%</td>
+              <td class="num">43.5</td>
+            </tr>
+<tr>
+              <td><strong>00878</strong><div class="td-sub">國泰永續高股息</div></td>
+              <td><span class="type-tag">高股息</span></td>
+              <td class="num">27.73</td>
+              <td class="num up">+1.84%</td>
+              <td class="num down">-6.88%</td>
+              <td class="num down">-3.19%</td>
+              <td class="num">37.3</td>
+            </tr>
+<tr>
+              <td><strong>00919</strong><div class="td-sub">群益台灣精選高息</div></td>
+              <td><span class="type-tag">高股息</span></td>
+              <td class="num">25.57</td>
+              <td class="num up">+3.02%</td>
+              <td class="num down">-7.84%</td>
+              <td class="num down">-2.95%</td>
+              <td class="num">31.1</td>
+            </tr>
+<tr>
+              <td><strong>00713</strong><div class="td-sub">元大台灣高息低波</div></td>
+              <td><span class="type-tag">低波防禦</span></td>
+              <td class="num">58.75</td>
+              <td class="num up">+0.26%</td>
+              <td class="num down">-3.37%</td>
+              <td class="num down">-1.00%</td>
+              <td class="num">40.6</td>
+            </tr>
+<tr>
+              <td><strong>00881</strong><div class="td-sub">國泰台灣科技龍頭</div></td>
+              <td><span class="type-tag">台灣科技</span></td>
+              <td class="num">38.00</td>
+              <td class="num up">+4.48%</td>
+              <td class="num down">-2.66%</td>
+              <td class="num down">-4.91%</td>
+              <td class="num">41.5</td>
+            </tr>
+<tr>
+              <td><strong>00757</strong><div class="td-sub">統一FANG+</div></td>
+              <td><span class="type-tag">美國科技</span></td>
+              <td class="num">129.75</td>
+              <td class="num up">+1.68%</td>
+              <td class="num down">-1.41%</td>
+              <td class="num up">+1.63%</td>
+              <td class="num">52.9</td>
+            </tr>
+<tr>
+              <td><strong>00679B</strong><div class="td-sub">元大美債20年</div></td>
+              <td><span class="type-tag">長天期美債</span></td>
+              <td class="num">26.56</td>
+              <td class="num down">-1.37%</td>
+              <td class="num up">+1.84%</td>
+              <td class="num up">+0.42%</td>
+              <td class="num">50.8</td>
+            </tr>
+<tr>
+              <td><strong>00687B</strong><div class="td-sub">國泰20年美債</div></td>
+              <td><span class="type-tag">長天期美債</span></td>
+              <td class="num">27.59</td>
+              <td class="num down">-1.29%</td>
+              <td class="num up">+1.92%</td>
+              <td class="num up">+0.48%</td>
+              <td class="num">52.7</td>
+            </tr>
+<tr>
+              <td><strong>00937B</strong><div class="td-sub">群益ESG投等債20+</div></td>
+              <td><span class="type-tag">投資等級債</span></td>
+              <td class="num">14.22</td>
+              <td class="num down">-0.91%</td>
+              <td class="num up">+0.64%</td>
+              <td class="num up">+0.03%</td>
+              <td class="num">52.5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">配置節奏與風控紅線</h2>
+      <div class="md-body">
+        <h4>穩健成長配置節奏</h4>
+        <ul><li>建議維持股4債6防禦配置，利用反彈減碼高波動科技股，鎖定短債與投等債。</li><li>採取分批佈局策略，若市值型ETF反彈至月線無力突破，應執行減碼以控管風險。</li></ul>
+        <h4>風控審查核心警戒</h4>
+        <ul><li>美10年期公債殖利率若持續高於5%，將對科技股估值構成致命打擊，需降低曝險。</li><li>若未來一週科技股無法有效站穩月線，當前反彈視為主力出貨，務必執行停損。</li><li>美元指數RSI若持續高於70，顯示資金避險情緒未解，股市反彈空間極其有限。</li></ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">投資長（CIO）完整綜合報告</h2>
+      <div class="md-body">
+        <h4>AI投資團隊｜午報（台股盤後總結＋美股債券關注）</h4>
+<p>日期：2026-12-17 21:39</p>
+<p>風險等級：高（技術面超跌修正，總經環境逆風）</p>
+<hr>
+<h4>1. 核心結論</h4>
+<ul>
+<li><strong>市場結構：</strong> 台美股市處於「超跌後的技術性反彈」，非趨勢反轉。加權指數季線乖離 -11.88% 與 NVDA 季線乖離 -33.86% 顯示市場處於極度弱勢修正區間，單日強彈易受制於上方套牢賣壓。</li>
+<li><strong>總經矛盾：</strong> 美國 10 年期公債殖利率維持 4.95% 高檔，與科技股反彈形成估值矛盾；美元指數 RSI 高達 72.3，資金避險需求強烈，黃金大漲 1.94% 證實市場對 AI 泡沫與降息預期落空的深層擔憂。</li>
+<li><strong>操作策略：</strong> 採取「防禦性反彈」策略，嚴禁追高。配置重心應由高波動科技股轉向具備現金流保護的投資等級債與低波防禦型標的，嚴格執行停損紀律。</li>
+</ul>
+<hr>
+<h4>2. 相對樂觀觀察名單</h4>
+<p><strong>台股：</strong></p>
+<ul>
+<li><strong>006208（富邦台50）：</strong> 最新價 202.15 元（+4.07%）。看多依據：量比 1.02x 顯示資金回流積極，具備跟隨權值股反彈的流動性。關鍵位階：月線乖離 -1.78%，需觀察能否站穩月線。風險點：大盤若無法收復季線，此類市值型 ETF 易隨權值股二次探底。</li>
+<li><strong>2881（富邦金）：</strong> 最新價 130.50 元（+6.53%）。看多依據：量比 1.13x 顯示低檔承接買盤強勁，動能優於大盤。關鍵位階：RSI14 為 38.6，處於反彈初期。風險點：金融股受制於整體市場流動性，若大盤轉弱，獲利了結賣壓將加劇。</li>
+</ul>
+<p><strong>美股：</strong></p>
+<ul>
+<li><strong>SMH（半導體 ETF）：</strong> 最新價 432.29（+5.54%）。看多依據：月線乖離收斂至 -0.82%，RSI14 回升至 52.4，展現強勁短線動能。關鍵位階：需突破並站穩月線。風險點：若費半無法守住 9000 點整數關卡，修正壓力將重啟。</li>
+<li><strong>META：</strong> 最新價 677.91（+3.07%）。看多依據：月線乖離 +7.04%，RSI14 達 67.7，為少數技術面維持多頭排列之科技龍頭。關鍵位階：守穩 650 元支撐。風險點：科技股整體估值修正風險，若大盤轉弱，強勢股亦難獨善其身。</li>
+</ul>
+<p><strong>債券：</strong></p>
+<ul>
+<li><strong>SHY（短債）：</strong> 最新價 81.50（+0.26%）。看多依據：月線與季線乖離皆為正值（+0.26%、+0.63%），提供穩健收益防禦。關鍵位階：RSI14 為 57.9，處於健康區間。風險點：聯準會若意外鷹派升息，短債價格將受壓。</li>
+<li><strong>00937B（群益ESG投等債）：</strong> 看多依據：投資等級債風險報酬比優於長天期公債，適合作為防禦性配置。關鍵位階：觀察殖利率是否突破 5% 壓力。風險點：信用利差擴大風險。</li>
+</ul>
+<hr>
+<h4>3. 穩健成長配置觀點</h4>
+<ul>
+<li><strong>股債節奏：</strong> 建議維持「股 4：債 6」的防禦性配置。在市場季線乖離過大且 RSI 偏低的情況下，不宜過度加碼權值股，應利用反彈減碼高波動個股（如 NVDA、MSFT）。</li>
+<li><strong>進出紀律：</strong> 採取「分批佈局」而非「單筆重押」。對於市值型 ETF（006208），若反彈至月線無力突破，應執行減碼；對於債券部位，建議鎖定短債與投等債，避開長債（TLT、00679B）在殖利率 5% 關卡前的劇烈波動。</li>
+</ul>
+<hr>
+<h4>4. 風控紅線與後續追蹤</h4>
+<ul>
+<li><strong>關鍵指標 1：美國 10 年期公債殖利率：</strong> 若持續維持在 5% 以上，將對科技股估值構成致命打擊，屆時需全面降低科技股曝險。</li>
+<li><strong>關鍵指標 2：科技股月線收復狀況：</strong> 若未來一週內科技股無法有效站穩月線，當前反彈將視為主力出貨，需執行嚴格停損。</li>
+<li><strong>關鍵指標 3：美元指數（DXY）：</strong> 若 RSI 持續高於 70 且強勢不墜，顯示資金避險情緒未解，股市反彈空間極其有限。</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">4 位研究員原始會議紀錄（點擊展開）</h2>
+      <details>
+        <summary>1. 台股研究員（含台灣 ETF 專題評估）</summary>
+        <div class="md-body"><p>[盤勢定調]</p>
+<p>加權指數在費城半導體指數大漲5.99%與台積電ADR大漲5.04%的強勢帶動下，終場大漲3.80%，收在38267.23點。雖然季線乖離仍達-11.88%、RSI14為45.8，顯示中長期結構仍在築底，但在美股科技股帶動與美元兌台幣匯率持穩於33.10的背景下，短線出現強勁的反彈動能。</p>
+<p>[台灣 ETF 專題評估]</p>
+<p>市值型 ETF（如 0050.TW 報 89.95 元、006208.TW 報 202.15 元）單日大漲逾 4%，緊密貼合權值股反彈步調，月線乖離分別收斂至 -1.67% 與 -1.78%。高股息與低波防禦 ETF（如 0056.TW 報 45.31 元、00878.TW 報 27.73 元、00919.TW 報 25.57 元、00713.TW 報 58.75 元）中，00919 近期因除息議題帶動市場目光，但整體 RSI 仍偏弱（00919 RSI 僅 31.1），位階落後市值型。科技型 ETF（如 00881.TW 報 38.00 元、00757.TW 報 129.75 元）隨美股科技龍頭反彈，00757 的 RSI 回升至 52.9，動能相對穩健。</p>
+<p>[相對樂觀標的]</p>
+<ol>
+<li>006208.TW（富邦台50）：最新價 202.15 元，日漲幅 +4.07%，月線乖離 -1.78%，RSI14 為 45.8，量比 1.02x。看多依據在於其完整追蹤大盤權值，量比達到 1.02x 顯示資金回流積極，具備跟隨費半與台積電 ADR 強彈的良好流動性與追漲動能。</li>
+<li>2330.TW（台積電）：最新價 2090.00 元，日漲幅 +3.47%，月線乖離 -2.22%，RSI14 為 43.2。看多依據受惠於美股 TSM ADR 大漲 5.04% 的強烈連動性，作為台股權值中樞，短線在季線下方展現強勁的收復企圖心。</li>
+<li>2881.TW（富邦金）：最新價 130.50 元，日漲幅 +6.53%，5日漲幅 +6.10%，RSI14 為 38.6，量比 1.13x。看多依據為單日爆發大漲且量比達 1.13x，顯示低檔承接買盤積極，短線動能明顯強於大盤。</li>
+</ol>
+<p>[偏弱或需觀望標的]</p>
+<ol>
+<li>00919.TW（群益台灣精選高息）：最新價 25.57 元，日漲幅 +3.02%，但 20 日跌幅達 -7.84%，月線乖離 -2.95%，季線乖離 -11.61%，RSI14 僅 31.1。壓力來源在於雖然有除息題材與交易熱度，但中線技術面仍處於顯著降溫格局，動能指標偏弱，追價風險較高。</li>
+</ol></div>
+      </details>
+      <details>
+        <summary>2. 美股研究員</summary>
+        <div class="md-body"><p>[專案名稱] AI投資團隊</p>
+<p>[報告類型] 美股研究備忘錄</p>
+<p>[場次] 午報（台股盤後總結與美債美股關注）</p>
+<p>[時間] 2026-12-17 21:39</p>
+<p>[大盤結構與風險情緒]</p>
+<p>美股近期因晶片利多帶動科技股反彈，S&amp;P 500 (<code>^GSPC</code>) 上漲 1.17% 至 6974.08 點，Nasdaq (<code>^IXIC</code>) 上漲 1.48% 至 23448.50 點，費半 (<code>^SOX</code>) 更強彈 5.99% 至 9369.93 點。恐慌指數 VIX (<code>^VIX</code>) 下滑 7.24% 至 22.05，顯示短線市場恐慌情緒降溫、風險偏好回升。然而，S&amp;P 500 月線乖離率仍處於 -3.06%、季線乖離 -7.05%，大盤技術面整體尚未完全脫離修正區間，操作上仍須留意美光等重量級財報動向與美元多頭擁擠之潛在震盪。</p>
+<p>[相對樂觀標的]</p>
+<ol>
+<li>費城半導體指數與半導體 ETF (<code>SMH</code>)：最新價 432.29，單日大漲 5.54%，RSI14 回升至 52.4，月線乖離收斂至 -0.82%。受惠於晶片利多消息推動，半導體族群展現強勁的短線反彈動能與資金回補力道。</li>
+<li>Meta (<code>META</code>)：最新價 677.91，日漲 3.07%，5日線漲幅 4.19%，20日線漲幅 9.62%，月線乖離 +7.04%，RSI14 達 67.7。在大型科技股中維持相對強勢，月線與季線乖離均為正值，顯示其基本面與技術面動能皆領先大盤。</li>
+<li>台積電 ADR (<code>TSM</code>)：最新價 333.40，單日強漲 5.04%，RSI14 為 47.3。受惠費半強彈與晶片族群買氣回籠，帶動 ADR 跌深反彈，展現高度跟漲爆發力。</li>
+</ol>
+<p>[動能轉弱或高檔承壓標的]</p>
+<ol>
+<li>輝達 (<code>NVDA</code>)：最新價 123.28，日漲 3.41% 雖隨大盤反彈，但 20 日線跌幅達 -20.57%，月線乖離 -12.06%，季線乖離更高達 -33.86%，RSI14 僅 27.9。技術面仍處於深陷季線之下的弱勢修正格局，高檔回檔壓力尚未完全解除。</li>
+<li>微軟 (<code>MSFT</code>)：最新價 422.29，日漲幅 0.00% 表現停滯，20日線下跌 -16.42%，月線乖離 -9.82%，季線乖離 -16.49%，RSI14 僅 23.9。顯示資金在科技股反彈期間並未顯著青睞微軟，動能相對疲弱，需守穩底部支撐。</li>
+</ol></div>
+      </details>
+      <details>
+        <summary>3. 總經與債券分析師</summary>
+        <div class="md-body"><p>[AI投資團隊研究備忘錄：總經與債券市場評析]</p>
+<p>[殖利率判讀與股市估值影響]</p>
+<p>美國10年期公債殖利率（^TNX）收在4.95%（日漲幅+1.06%，月線乖離-0.08%），30年期公債殖利率（^TYX）攀升至5.34%（季線乖離-1.17%），13週短債利率（^IRX）高達4.28%（RSI14高達90.3）。高利率水準持續壓抑高本益比資產估值，加上聯準會主席表態不在意股市、華爾街賣權預期破滅，且財長貝森特警告過度緊縮恐加劇汽車與房市降溫，整體融資成本對美股高估值構成實質逆風。</p>
+<p>[債券配置偏好與風險報酬比]</p>
+<p>在短、中、長及投等債中，目前以短債（SHY）與投資等級債（LQD / 00937B）的風險報酬比最佳。SHY最新價81.50，RSI14為57.9，月線與季線乖離分別為+0.26%與+0.63%，提供穩健的短端收益防禦；長債如TLT（最新價81.64，RSI14 47.9）、00679B（26.56）與00687B（27.59）受制於10年期殖利率逼近5%關卡，近期波動劇烈（日跌幅逾1%）。儘管市場出現5%殖利率買點佈局聲浪，但在升息預期未除前，長債波動度仍高。</p>
+<p>[美元與黃金的資金避險訊號]</p>
+<p>美元指數（DX-Y.NYB）收在106.14（RSI14高達72.3，月線乖離+1.23%），美元兌台幣（TWD=X）報33.10（RSI14 63.5），顯示資金高度向美元流動以尋求防禦。黃金期貨（GC=F）逆勢大漲1.94%至3709.50，反映在AI股急跌與聯準會恐低估2027年降息風險的擔憂下，市場同時湧現現金流動性需求與實質避險買盤，整體資金趨向保守。</p></div>
+      </details>
+      <details>
+        <summary>4. 風控與反方審查員</summary>
+        <div class="md-body"><p>[AI投資團隊風控審查報告]</p>
+<p>針對上述研究員觀點，本團隊提出以下核心風險與反方提醒：</p>
+<p>一、技術面背離與深跌陷阱：</p>
+<p>儘管台積電與費半強彈，但台股加權指數季線乖離仍達 -11.88%，NVDA 與 MSFT 的季線乖離分別高達 -33.86% 與 -16.49%，顯示市場處於嚴重的「超跌修正」而非「趨勢反轉」。研究員過度聚焦單日強彈，卻忽略了 RSI 指標在弱勢格局下極易出現「反彈無力」的死貓跳風險。特別是 NVDA 與 MSFT 的 RSI 均低於 30，屬於極度弱勢區間，切勿將單日漲幅誤判為底部確立。</p>
+<p>二、總經環境與股市估值的矛盾：</p>
+<p>美債殖利率（10年期 4.95%）與股市反彈存在顯著矛盾。高利率環境直接壓抑高本益比科技股的估值空間，且美元指數 RSI 高達 72.3（過熱區），顯示資金仍傾向回流美元避險。當前市場呈現「股債雙殺」後的技術性反彈，而非基本面改善，若殖利率持續維持 5% 高檔，科技股的估值修正壓力將隨時重啟。</p>
+<p>三、科技集中度與避險訊號失靈：</p>
+<p>研究員過度依賴科技股反彈作為樂觀依據，卻忽視了黃金期貨大漲 1.94% 與美元強勢的避險訊號。這顯示市場資金對於「AI 泡沫」的擔憂並未消除，僅是透過短線交易進行部位調整。若科技股無法在未來一週內有效收復月線，當前的反彈將成為主力出貨的良機。</p>
+<p>四、操作建議與風險等級：</p>
+<p>建議嚴格執行停損紀律，避免在季線乖離過大且 RSI 偏低的情況下進行「接刀」操作。對於高股息 ETF（如 00919）應視為防禦性部位，而非反彈領頭羊。</p>
+<p>[風險等級：高]</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">快速教學：如何看懂報告指標與判斷股市走向</h2>
+      <details>
+        <summary>展開查看 30 秒實戰判讀小抄</summary>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <strong>第一步：看總體風向（決定進攻或防守）</strong><br>
+            - 10年期美債殖利率（^TNX）：快速飆升代表借錢變貴，對科技股估值形成壓力；緩降則對股市與長債有利。<br>
+            - VIX 恐慌指數：20 以下偏向安穩；20～25 震盪警戒；突破 25～30 代表市場恐慌加劇，應降風險部位。<br>
+            - 美元／台幣（TWD=X）：數值上升代表台幣貶值、外資匯出，台股權值股容易承壓；數值下降代表資金回流。
+          </div>
+          <div class="guide-card">
+            <strong>第二步：看均線乖離（判斷是多頭、反彈還是空頭）</strong><br>
+            - 月線乖離（MA20）代表近 1 個月投資人平均成本；季線乖離（MA60）代表生命線。<br>
+            - 正乖離（+）：價格站上均線，趨勢偏強；負乖離（-）：價格在均線下方，上方有套牢解套賣壓。<br>
+            - 若「日漲但月季線皆為負乖離」，屬於跌深反彈而非確定翻多，切忌重押追高。
+          </div>
+          <div class="guide-card">
+            <strong>第三步：看量比（驗證漲跌是不是真的）</strong><br>
+            - 量比 = 今日成交量 / 過去 20 日均量。<br>
+            - 上漲且量比大於 1.0x（放量上攻）：買盤真實進場，續航力較高。<br>
+            - 上漲但量比小於 0.8x（量縮反彈）：追價意願不足，反彈到月季線附近容易遇壓拉回。
+          </div>
+          <div class="guide-card">
+            <strong>第四步：看 RSI14（避免追在最高點）</strong><br>
+            - 50～65：健康多頭動能區，最適合穩健成長分批佈局。<br>
+            - 超過 70：短線過熱，隨時可能獲利了結拉回，不建議追高。<br>
+            - 低於 30：短線超跌，可能出現反彈，但需等量能放大與止跌再分批進場，不空手接刀。
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">近期歷史報告</h2>
+      <div class="archive-links"><a href="2026-12-17_morning.html">2026-12-17 早報</a><a href="2026-12-17_afternoon.html" class="active-link">2026-12-17 午報</a><a href="2026-12-16_morning.html">2026-12-16 早報</a><a href="2026-12-16_afternoon.html">2026-12-16 午報</a><a href="2026-12-15_morning.html">2026-12-15 早報</a><a href="2026-12-14_afternoon.html">2026-12-14 午報</a><a href="2026-12-12_morning.html">2026-12-12 早報</a><a href="2026-12-11_morning.html">2026-12-11 早報</a><a href="2026-12-11_afternoon.html">2026-12-11 午報</a><a href="2026-12-10_morning.html">2026-12-10 早報</a></div>
+    </section>
+
+    <div class="footer-note">
+      AI投資團隊自動產出（資料涵蓋：台股 16 檔 / 美股 16 檔 / 總經債券 14 檔）<br>
+      免責聲明：本頁面所有內容皆為 AI 自動蒐集公開行情與新聞整理而成，僅供投資研究參考，不構成任何買賣建議。
+    </div>
+  </main>
+</body>
+</html>
